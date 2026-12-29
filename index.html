@@ -44,6 +44,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outlin
 .plate{width:180px;height:180px;border-radius:50%;background:#1f1818;box-shadow:inset 0 0 0 6px #4a1a1f;display:grid;place-items:center}
 .plate i{width:12px;height:12px;border-radius:50%;background:var(--cream)}
 .decks,.tt,#now{flex-shrink:0}
+#s-booth.on,#s-gal.on{animation:none}
 .tt>*{grid-area:1/1}
 .tt .rec{transform:scale(1.62);cursor:default}
 .tt .rec::after{display:none}
@@ -86,8 +87,7 @@ textarea::placeholder{color:#f5e8d0aa}
 
 /* galeri 1 foto */
 .mosaic{width:min(78vw,300px,calc((100dvh - 300px) * .8))}
-.polaroid{width:100%;background:#fdfbf5;padding:14px 14px 0;box-shadow:0 14px 30px #000a;opacity:0;transform:scale(1.8) rotate(-10deg);transition:opacity .45s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
-.polaroid.in{opacity:1;transform:rotate(-3deg)}
+.polaroid{width:100%;background:#fdfbf5;padding:14px 14px 0;box-shadow:0 14px 30px #000a;transform:rotate(-3deg)}
 .cell{width:100%;aspect-ratio:1}
 .polaroid p{font:700 26px Caveat,cursive;color:var(--ink);padding:12px 0 18px}
 #gm{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -388,17 +388,16 @@ $('gift').addEventListener('click',()=>{$('gift').classList.add('open');$('kform
 $('kirim').addEventListener('click',()=>{wish=$('wish').value.trim()||CFG.wishDefault;go('s-gal')});
 
 /* ===== galeri: 1 foto ===== */
-let gt1=0,gt2=0;
 function runGallery(){
-  clearTimeout(gt1);clearTimeout(gt2);
-  const m=$('mos');m.innerHTML='';$('gm').hidden=true;
+  const m=$('mos');m.innerHTML='';$('gm').hidden=false;
   const c=document.createElement('div');c.className='polaroid';
   const f=document.createElement('div');f.className='cell ph';f.style.backgroundImage=pic(0);
   const t=document.createElement('p');t.textContent=CFG.date;
   c.append(f,t);m.appendChild(c);
-  gt1=setTimeout(()=>c.classList.add('in'),300);
-  gt2=setTimeout(()=>$('gm').hidden=false,1500);
 }
+
+// muat foto dari awal supaya tidak ada jeda saat halamannya dibuka
+CFG.photos.forEach(src=>{new Image().src=src});
 
 /* ===== kartu 1:1 (canvas) dan unduhan ===== */
 const hasClaude=!!(window.claude&&window.claude.use);
